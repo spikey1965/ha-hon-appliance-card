@@ -272,7 +272,7 @@ I build and look after this card in my spare time.
 
 ## Thanks
 
-Thanks to **gvigroux** for keeping the hOn integration working, to **Andre0512** for the original, and to **[@nielsnl-nielsnl-nl](https://github.com/nielsnl-nielsnl-nl)** for the Samsung SmartThings support, to **mmalolepszy** for hon-revived, and to **[@sjonez](https://github.com/sjonez)** for testing the hon-revived support.
+Thanks to **gvigroux** for keeping the hOn integration working, to **Andre0512** for the original, and to **[@nielsnl-nielsnl-nl](https://github.com/nielsnl-nielsnl-nl)** for the Samsung SmartThings support, to **mmalolepszy** for hon-revived, to **[@sjonez](https://github.com/sjonez)** for testing the hon-revived support, to **[@diogocaseca](https://github.com/diogocaseca)** for the Samsung LocalThings support (ported from their fork), and to **mbillow** for LocalThings.
 
 More free Home Assistant cards and guides at [mymediabuild.uk](https://mymediabuild.uk), including a [step-by-step guide to this card](https://mymediabuild.uk/home-assistant-washer-dryer-card/) with a live demo. If you find it useful, you can [buy me a coffee](https://buymeacoffee.com/bobgreggr) ☕ (no pressure).
 
