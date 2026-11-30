@@ -99,6 +99,8 @@ entity: hoover_washer
 | `style` | appliance | `photo` (default, H-WASH 500 / H-DRY 500 style illustrations) or `drawn` (a simple drawing that suits any front loader) |
 | `finish` | appliance | Colour of the built-in machines: `white` (default), `graphite` or `black` |
 | `images` | appliance | Folder with your own pictures, e.g. `/local/myimg/` (see [Your own pictures](#your-own-pictures)) |
+| `compact` | programmes | `true` for smaller buttons, so more fit side by side |
+| `columns` | programmes | A fixed number of button columns, `1` to `6`. Default: as many as fit |
 | `favourites` | programmes | Programme buttons to show, as hOn programme keys such as `iot_wash_cotton` |
 | `programmes` | programmes | Full list for the "All programmes" search |
 | `names` | both | Your own programme names (see [Your own programme names](#your-own-programme-names)) |

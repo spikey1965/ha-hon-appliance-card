@@ -32,11 +32,13 @@
 //                        style: photo | drawn    photo (default) = built-in H-WASH 500 / H-DRY 500 style illustrations; drawn = a simple built-in drawing
 //                        finish: white | graphite | black    colour of the built-in machines (default white)
 //                        images: /local/myimg/    optional: your own washer.svg, dryer.svg and laundry-drum.webp (built-in pictures otherwise)
-// Programmes card only:  favourites: [iot_wash_cotton, ...]   programme keys (hon.start_program's "program" values)
+// Programmes card only:  compact: true                        smaller buttons, so more fit side by side
+//                        columns: 2                           a fixed number of button columns (1 to 6)
+//                        favourites: [iot_wash_cotton, ...]   programme keys (hon.start_program's "program" values)
 //                        programmes: [...]                    optional full list for the "All programmes" search
 
 
-const HON_CARD_VERSION = "2.5.0-beta.1";
+const HON_CARD_VERSION = "2.5.0-beta.2";
 
 // Built-in pictures (illustrations drawn for this card), so it's a single file that installs through HACS.
 const HON_IMG = {
@@ -951,18 +953,22 @@ ha-card { display:block; background:var(--hon-card-bg,#2a2a2a); border:1px solid
 .note[hidden] { display:none; }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:8px; }
 .prog { min-height:46px; padding:6px 8px; border-radius:12px; border:1px solid #ffffff10; background:var(--hon-btn-bg,#333); color:#ececec;
-  font:500 13.5px inherit; font-family:inherit; text-align:center; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  font:500 13.5px inherit; font-family:inherit; text-align:center; overflow-wrap:anywhere; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 .prog:active, .prog.sel { background:color-mix(in srgb, var(--c) 30%, #333); border-color:var(--c); }
 .prog[hidden] { display:none; }
+.compact .grid { grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:6px; }
+.compact .prog { min-height:34px; padding:4px 2px; hyphens:auto; border-radius:9px; font-size:12px; line-height:1.2; }
+.cols .grid { grid-template-columns:repeat(var(--cols),minmax(0,1fr)); }
 .small { font:500 13px inherit; font-family:inherit; color:#ececec; background:#3a3a3a; border:none; border-radius:999px; padding:6px 12px; cursor:pointer; }
 .all { margin-top:10px; display:grid; gap:8px; }
 .all[hidden] { display:none; }
 .all input { font:15px inherit; font-family:inherit; color:#ececec; background:#1f1f1f; border:1px solid #ffffff1a; border-radius:10px; padding:9px 12px; }
 .all .grid { max-height:300px; overflow-y:auto; }
-.confirm { position:sticky; bottom:0; margin-top:10px; display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px;
+.confirm { position:sticky; bottom:0; margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px 12px; border-radius:12px;
   background:#1f1f1f; border:1px solid var(--c); }
 .confirm[hidden] { display:none; }
-.confirm span { flex:1; font-size:14px; }
+.confirm span { flex:1 1 150px; font-size:14px; }
+#no { margin-left:auto; }
 .confirm .go { background:var(--c); color:#000; font-weight:700; }
 `;
 class HonProgrammesCard extends HTMLElement {
@@ -1028,7 +1034,9 @@ class HonProgrammesCard extends HTMLElement {
         <div class="note">${esc(this._tr(rv ? "rv_none" : "st_note", title))}</div></ha-card>`;
       return;
     }
-    r.innerHTML = `<style>${PCSS}</style><ha-card style="--c:${esc(c.colour)}">
+    const cols = Math.min(6, Math.max(0, parseInt(c.columns, 10) || 0));
+    const look = [c.compact ? "compact" : "", cols ? "cols" : ""].join(" ").trim();
+    r.innerHTML = `<style>${PCSS}</style><ha-card class="${look}" lang="${esc(lang)}" style="--c:${esc(c.colour)}${cols ? `;--cols:${cols}` : ""}">
       <div class="head"><span>${esc(this._tr("progs_title", title))}</span><button class="small" id="more" ${all.length ? "" : "hidden"}>${T("All programmes")}</button></div>
       <div class="note" id="note" hidden></div>
       <div class="grid" id="favs">${favs.map(btn).join("")}</div>
