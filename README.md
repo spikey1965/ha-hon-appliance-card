@@ -50,7 +50,7 @@ The first time you use Marketplace, tick **I understand the risks and agree** an
 
 1. Download `hon-appliance-card.js` from the [latest release](../../releases/latest).
 2. Copy it to `config/www/hon-appliance-card.js`.
-3. Go to **Settings → Dashboards → ⋮ → Resources**, add `/local/hon-appliance-card.js?v=2.2.2` as a **JavaScript module**, then reload your browser.
+3. Go to **Settings → Dashboards → ⋮ → Resources**, add `/local/hon-appliance-card.js?v=2.5.0` as a **JavaScript module**, then reload your browser.
 ## Use
 
 This puts each machine above its programme buttons, washer on the left and dryer on the right:
