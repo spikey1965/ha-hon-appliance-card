@@ -268,7 +268,7 @@ It uses these LocalThings entities: Machine state, Progress (the phase), Progres
 I build and look after this card in my spare time.
 
 - **Found a bug?** [Open an issue](../../issues/new/choose) and fill in the form. A screenshot and the entity list help a lot.
-- **Want another brand, integration or language?** I don't add those myself, but pull requests are very welcome. If you'd like it done for you, I do [custom card changes](https://mymediabuild.uk/custom-home-assistant-cards/).
+- **Want another brand, integration or language?** I don't add those myself, but pull requests are very welcome.
 - **Other machines:** there are sister cards for [Candy Simply-Fi](https://github.com/spikey1965/ha-candy-appliance-card), [Miele](https://github.com/spikey1965/ha-miele-appliance-card) and [GE Appliances](https://github.com/spikey1965/ha-ge-appliance-card).
 - **Like the card?** A ⭐ on GitHub helps other people find it, and you can [buy me a coffee](https://buymeacoffee.com/bobgreggr) ☕. More free Home Assistant cards and guides at [mymediabuild.uk](https://mymediabuild.uk).
 
