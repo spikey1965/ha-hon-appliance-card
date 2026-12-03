@@ -1,5 +1,7 @@
 # hOn Washer & Dryer Card for Home Assistant
 
+[![Validate](https://github.com/spikey1965/ha-hon-appliance-card/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-hon-appliance-card/actions/workflows/validate.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-hon-appliance-card)](https://github.com/spikey1965/ha-hon-appliance-card/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
+
 Dashboard cards for washing machines and tumble dryers in the **hOn** app (**Haier, Candy, Hoover**), for **Samsung** machines through SmartThings or LocalThings ([see below](#samsung-smartthings)), and with the **hon-revived** integration ([see below](#hon-revived)). The machine looks like the real thing: the time left on its own display, a progress ring round the door, laundry spinning in the drum, and buttons to pause it or start a programme without walking to the utility room.
 
 **📖 [Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-washer-dryer-card/)** · **☕ [Buy me a coffee](https://buymeacoffee.com/bobgreggr)**
