@@ -2,11 +2,11 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/) [![Validate](https://github.com/spikey1965/ha-hon-appliance-card/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-hon-appliance-card/actions/workflows/validate.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-hon-appliance-card)](https://github.com/spikey1965/ha-hon-appliance-card/releases/latest) [![Downloads](https://img.shields.io/github/downloads/spikey1965/ha-hon-appliance-card/total)](https://github.com/spikey1965/ha-hon-appliance-card/releases) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
 
-Dashboard cards for washing machines and tumble dryers in the **hOn** app (**Haier, Candy, Hoover**), for **Samsung** machines through SmartThings or LocalThings ([see below](#samsung-smartthings)), and with the **hon-revived** integration ([see below](#hon-revived)). The machine looks like the real thing: the time left on its own display, a progress ring round the door, laundry spinning in the drum, and buttons to pause it or start a programme without walking to the utility room.
+Dashboard cards for washing machines and tumble dryers in the hOn app (Haier, Candy, Hoover), for Samsung machines through SmartThings or LocalThings ([see below](#samsung-smartthings)), and with the hon-revived integration ([see below](#hon-revived)). The machine looks like the real thing: the time left on its own display, a progress ring round the door, laundry spinning in the drum, and buttons to pause it or start a programme without walking to the utility room.
 
 **📖 [Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-washer-dryer-card/)** · **☕ [Buy me a coffee](https://buymeacoffee.com/bobgreggr)**
 
-> **Want more?** Version 3 of this card is free on [my website](https://mymediabuild.uk/home-assistant-washer-dryer-card/): cycle details, every washing function, and the drying options when you press Start.
+> Version 3 of this card is free on [my website](https://mymediabuild.uk/home-assistant-washer-dryer-card/). It adds cycle details, every washing function, and the drying options when you press Start.
 
 ![Washer and dryer card demo](images/demo.gif)
 
@@ -15,8 +15,8 @@ Dashboard cards for washing machines and tumble dryers in the **hOn** app (**Hai
 - **The machine's own display:** the time left counts down every second, with the percentage done underneath. Before a cycle it shows the programme's length and "Ready", like the machine.
 - **A progress ring round the door:** blue for the washer, orange for the dryer, light blue while the dryer cools down, green when it's finished.
 - **A drum that turns while it runs**, with water in the washer and a warm glow in the dryer. The current phase (Washing, Rinse, Spin, Drying, Cooldown) sits on the glass.
-- **The details that matter:** programme, temperature and spin speed or dry level, and the finish time. When idle, the total number of cycles.
-- **Door and Remote Control icons.**
+- The programme, temperature and spin speed or dry level, and the finish time. When idle, the total number of cycles.
+- Door and Remote Control icons.
 - **Pause, Resume, Standby and Off buttons**, shown when the machine's Remote Control is on. Standby and Off cancel the cycle, so they ask first.
 - **A programmes card:** your favourite programmes as buttons, plus a searchable list of the rest. Tap one, confirm, and it starts.
 - **8 languages:** English, Deutsch, Français, Italiano, Español, Nederlands, Polski and Português, following Home Assistant's language ([see below](#languages)).
@@ -46,13 +46,14 @@ Both cards are in one file, with the pictures built in.
 
 The first time you use Marketplace, tick **I understand the risks and agree** and click **Continue**.
 
-**On a version older than 2026.11?** Marketplace is still called HACS there. Use **Download** in place of Install and **⋮ → Custom repositories** in place of Add from link.
+On a version older than 2026.11, Marketplace is still called HACS. Use **Download** in place of Install.
 
 ### Manual
 
 1. Download `hon-appliance-card.js` from the [latest release](../../releases/latest).
 2. Copy it to `config/www/hon-appliance-card.js`.
 3. Go to **Settings → Dashboards → ⋮ → Resources**, add `/local/hon-appliance-card.js?v=2.5.0` as a **JavaScript module**, then reload your browser.
+
 ## Use
 
 This puts each machine above its programme buttons, washer on the left and dryer on the right:
@@ -127,7 +128,7 @@ cards:
 
 ### Machine colour
 
-Got a dark machine? Add `finish: graphite` or `finish: black` to the appliance card. The door ring, knob and glass stay silver and dark, like the real thing.
+For a dark machine, add `finish: graphite` or `finish: black` to the appliance card. The door ring, knob and glass stay silver and dark, like the real thing.
 
 ```yaml
 type: custom:hon-appliance-card
@@ -154,7 +155,7 @@ The card looks for these names in that folder:
 
 Include all three, because the card takes every picture from that folder once `images` is set.
 
-To make the progress ring, display and icons line up, draw your machine the same way as the built-in ones: **600 × 850** (portrait), door centre at **298, 352**, glass about **372** across (washer) or **384** (dryer), and the display at the top right, about **374, 10** to **565, 74**. Your own pictures replace `finish`.
+To make the progress ring, display and icons line up, draw your machine the same way as the built-in ones: 600 × 850 (portrait), door centre at 298, 352, glass about 372 across (washer) or 384 (dryer), and the display at the top right, about 374, 10 to 565, 74. Your own pictures replace `finish`.
 
 ### Languages
 
@@ -166,7 +167,7 @@ appliance: washer
 language: de
 ```
 
-Everything the card writes is translated: buttons, status, phases, dry levels, the questions and messages, and the common programme names (Cotton, Mixed, Synthetics, Wool, Rapid …). Rarer programmes keep the card's English name; use `names` below for those. If you leave out `name`, the title is translated too (Waschmaschine, Lave-linge …). Spotted a wrong word? Please open an issue.
+Everything the card writes is translated: buttons, status, phases, dry levels, the questions and messages, and the common programme names (Cotton, Mixed, Synthetics, Wool, Rapid …). Rarer programmes keep the card's English name; use `names` below for those. If you leave out `name`, the title is translated too (Waschmaschine, Lave-linge …). If you spot a wrong word, please open an issue.
 
 ### Your own programme names
 
@@ -260,7 +261,7 @@ The card finds the machine on its own: the first LocalThings device with a washe
 
 It uses these LocalThings entities: Machine state, Progress (the phase), Progress percent, Completion time and Estimated finish, Smart Control, Power, the Start, Pause and Stop buttons, Cycle, Wash temperature and Spin speed (washers) or Dry level (dryers).
 
-- **The programmes card works**, because LocalThings lists the machine's own cycles. With no `favourites` it shows every cycle as a button. To show only some, set `favourites` to the cycle values from the Cycle entity's list (under **Developer tools → States**); the rest go behind "All programmes". Tapping one sets the cycle and presses Start, using that cycle's default temperature, spin and options.
+- The programmes card works, because LocalThings lists the machine's own cycles. With no `favourites` it shows every cycle as a button. To show only some, set `favourites` to the cycle values from the Cycle entity's list (under **Developer tools → States**); the rest go behind "All programmes". Tapping one sets the cycle and presses Start, using that cycle's default temperature, spin and options.
 - **Smart Control** (Remote Control) must be on at the machine. LocalThings refuses commands without it, and the card hides its buttons.
 - **Off** shows only when LocalThings gives the machine a power switch. Some only report power, read-only.
 - No door sensor or cycle count. The door icon shows locked while a cycle runs, and unlocked when it's paused or finished.
@@ -269,16 +270,16 @@ It uses these LocalThings entities: Machine state, Progress (the phase), Progres
 
 I build and look after this card in my spare time.
 
-- **Found a bug?** [Open an issue](../../issues/new/choose) and fill in the form. A screenshot and the entity list help a lot.
-- **Want another brand, integration or language?** I don't add those myself, but pull requests are very welcome.
-- **Other machines:** there are sister cards for [Candy Simply-Fi](https://github.com/spikey1965/ha-candy-appliance-card), [Miele](https://github.com/spikey1965/ha-miele-appliance-card) and [GE Appliances](https://github.com/spikey1965/ha-ge-appliance-card).
-- **Like the card?** A ⭐ on GitHub helps other people find it, and you can [buy me a coffee](https://buymeacoffee.com/bobgreggr) ☕. More free Home Assistant cards and guides at [mymediabuild.uk](https://mymediabuild.uk).
+- If you find a bug, [open an issue](../../issues/new/choose) and fill in the form. A screenshot and the entity list help a lot.
+- I don't add other brands, integrations or languages myself, but pull requests for them are very welcome.
+- There are sister cards for [Candy Simply-Fi](https://github.com/spikey1965/ha-candy-appliance-card), [Miele](https://github.com/spikey1965/ha-miele-appliance-card) and [GE Appliances](https://github.com/spikey1965/ha-ge-appliance-card).
+- If you like the card, a star on GitHub helps other people find it, and you can [buy me a coffee](https://buymeacoffee.com/bobgreggr). There are more free Home Assistant cards and guides at [mymediabuild.uk](https://mymediabuild.uk).
 
 ## Thanks
 
-Thanks to **gvigroux** for keeping the hOn integration working, to **Andre0512** for the original, and to **[@nielsnl-nielsnl-nl](https://github.com/nielsnl-nielsnl-nl)** for the Samsung SmartThings support, to **mmalolepszy** for hon-revived, to **[@sjonez](https://github.com/sjonez)** for testing the hon-revived support, to **[@diogocaseca](https://github.com/diogocaseca)** for the Samsung LocalThings support (ported from their fork), and to **mbillow** for LocalThings.
+Thanks to gvigroux for keeping the hOn integration working, to Andre0512 for the original, to [@nielsnl-nielsnl-nl](https://github.com/nielsnl-nielsnl-nl) for the Samsung SmartThings support, to mmalolepszy for hon-revived, to [@sjonez](https://github.com/sjonez) for testing the hon-revived support, to [@diogocaseca](https://github.com/diogocaseca) for the Samsung LocalThings support (ported from their fork), and to mbillow for LocalThings.
 
-More free Home Assistant cards and guides at [mymediabuild.uk](https://mymediabuild.uk), including a [step-by-step guide to this card](https://mymediabuild.uk/home-assistant-washer-dryer-card/) with a live demo. If you find it useful, you can [buy me a coffee](https://buymeacoffee.com/bobgreggr) ☕ (no pressure).
+More free Home Assistant cards and guides at [mymediabuild.uk](https://mymediabuild.uk), including a [step-by-step guide to this card](https://mymediabuild.uk/home-assistant-washer-dryer-card/) with a live demo. If you find it useful, you can [buy me a coffee](https://buymeacoffee.com/bobgreggr) (no pressure).
 
 ## Licence
 
