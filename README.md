@@ -283,4 +283,4 @@ More free Home Assistant cards and guides at [mymediabuild.uk](https://mymediabu
 
 ## Licence
 
-MIT. Not affiliated with or endorsed by Haier, Candy, Hoover, Samsung or the LocalThings project.
+GPL-3.0-or-later, see [LICENSE](LICENSE). Copyright (C) 2026 My Media Build. Up to and including v2.5.0 it was released under the MIT licence. Code contributed while it was MIT, including other people's pull requests, stays under that licence; its notice is in [NOTICE.md](NOTICE.md). Not affiliated with or endorsed by Haier, Candy, Hoover, Samsung or the LocalThings project.
