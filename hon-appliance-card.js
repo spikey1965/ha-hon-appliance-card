@@ -38,7 +38,7 @@
 //                        programmes: [...]                    optional full list for the "All programmes" search
 
 
-const HON_CARD_VERSION = "2.5.0";
+const HON_CARD_VERSION = "2.5.1";
 
 // Built-in pictures (illustrations drawn for this card), so it's a single file that installs through HACS.
 const HON_IMG = {
@@ -512,7 +512,7 @@ ha-card { display:block; background:var(--hon-card-bg,#2a2a2a); border:1px solid
 .lcd { position:absolute; border-radius:6px; background:#0b0d10ee; display:flex; flex-direction:column; align-items:center; justify-content:center;
   line-height:1; box-shadow:inset 0 0 0 1px #ffffff14; container-type:size; }
 .lcd .t { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-weight:600; font-size:44cqh; font-variant-numeric:tabular-nums; color:#ffa53a; }
-.lcd .s { font-size:20cqh; color:#9a9a9a; margin-top:3cqh; }
+.lcd .s { font-size:28cqh; font-weight:600; color:#e6e6e6; margin-top:2cqh; }
 .off .lcd .t { color:#555; } .fin .lcd .t { color:var(--ok); }
 .icon { width:9%; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:#000a; }
 .icon ha-icon { --mdc-icon-size:70%; width:70%; color:#9a9a9a; display:grid; place-items:center; }
