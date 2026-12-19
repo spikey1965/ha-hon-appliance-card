@@ -32,13 +32,14 @@
 //                        style: photo | drawn    photo (default) = built-in H-WASH 500 / H-DRY 500 style illustrations; drawn = a simple built-in drawing
 //                        finish: white | graphite | black    colour of the built-in machines (default white)
 //                        images: /local/myimg/    optional: your own washer.svg, dryer.svg and laundry-drum.webp (built-in pictures otherwise)
+//                        always_animate: true     keep the drum moving even when the device asks for reduced motion (default false)
 // Programmes card only:  compact: true                        smaller buttons, so more fit side by side
 //                        columns: 2                           a fixed number of button columns (1 to 6)
 //                        favourites: [iot_wash_cotton, ...]   programme keys (hon.start_program's "program" values)
 //                        programmes: [...]                    optional full list for the "All programmes" search
 
 
-const HON_CARD_VERSION = "2.5.1";
+const HON_CARD_VERSION = "2.6.0";
 
 // Built-in pictures (illustrations drawn for this card), so it's a single file that installs through HACS.
 const HON_IMG = {
@@ -538,7 +539,7 @@ ha-card { display:block; background:var(--hon-card-bg,#2a2a2a); border:1px solid
 .err:empty { display:none; }
 @keyframes spin { to { transform:rotate(360deg); } }
 @keyframes pulse { 50% { opacity:.35; } }
-@media (prefers-reduced-motion:reduce) { .load,.water,.heat { animation:none !important; } }
+@media (prefers-reduced-motion:reduce) { ha-card:not(.motion) :is(.load,.water,.heat) { animation:none !important; } }
 `;
 
 const fmt = s => { s = Math.max(0, Math.round(s));
@@ -586,7 +587,7 @@ class HonApplianceCard extends HTMLElement {
     const T = k => esc(this._tr(k)); this._lang = pickLang(c, this._hass);
     const r = this.shadowRoot || this.attachShadow({ mode: "open" });
     r.innerHTML = `<style>${CSS}</style>
-    <ha-card class="${c.appliance} ${c.style}" style="--c:${esc(c.colour)}">
+    <ha-card class="${c.appliance} ${c.style}${c.always_animate === true ? " motion" : ""}" style="--c:${esc(c.colour)}">
       <div class="head"><span class="name">${esc(this._title())}</span><span class="pill" id="pill">${T("Off")}</span></div>
       <div class="ctl" id="ctl" hidden>
         <button id="start" hidden><ha-icon icon="mdi:play"></ha-icon>${T("Start")}</button>
